@@ -26,7 +26,7 @@ No frontend frameworks or build tools are required. Everything runs directly wit
 ## Tech Stack
 
 - **Frontend:** HTML5, CSS3 (custom design tokens + light/dark mode), Vanilla JS (ES Modules), Chart.js, Lucide Icons
-- **Backend:** Java 21 (`com.sun.net.httpserver.HttpServer`), JDBC (`mysql-connector-j-8.4.0.jar`)
+- **Backend:** Java 21 (`com.sun.net.httpserver.HttpServer`), JDBC (`mysql-connector-j-8.4.0.jar`), `PBKDF2WithHmacSHA256` password hashing
 - **Database:** MySQL / MariaDB (tested on XAMPP MariaDB 10.4)
 
 ---
@@ -35,20 +35,22 @@ No frontend frameworks or build tools are required. Everything runs directly wit
 
 ```text
 Time Management/
-├── index.html                  # Landing page
+├── index.html                          # Landing page
 ├── README.md
+├── .gitignore
+├── Cadence-Review-2-Presentation.pdf   # Project presentation slides
 ├── assets/
 │   └── favicon.svg
 ├── backend/
-│   ├── schema.sql              # MySQL database + 9 tables
+│   ├── schema.sql                      # MySQL database + 9 tables
 │   ├── lib/
 │   │   └── mysql-connector-j-8.4.0.jar
-│   ├── out/                    # Compiled .class files
 │   └── src/com/cadence/
-│       ├── DBConnection.java   # JDBC connection helper
-│       ├── JsonUtil.java       # Lightweight JSON parser/serializer
-│       ├── SeedData.java       # Seeds initial demo data if DB is empty
-│       └── Server.java         # REST API server on port 8080
+│       ├── DBConnection.java           # JDBC connection helper
+│       ├── JsonUtil.java               # Lightweight JSON parser/serializer
+│       ├── PasswordUtil.java           # PBKDF2WithHmacSHA256 hashing & verification
+│       ├── SeedData.java               # Seeds initial demo data if DB is empty
+│       └── Server.java                 # REST API server (port 8080) with 401/403 guards
 ├── css/
 │   ├── variables.css           # Colors, typography, spacing, dark theme
 │   ├── base.css                # Reset, utilities, print styles
