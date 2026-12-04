@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goals — Cadence</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+</head>
+<body>
+  <div class="dashboard-shell" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="appSidebar"></aside>
+
+    <div class="dashboard-main">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="page-content fade-in">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header__title">Goals &amp; Streaks</h1>
+            <p class="muted">Set daily or weekly category targets and unlock consistency badges.</p>
+          </div>
+          <button type="button" class="btn btn--primary" id="newGoalBtn">
+            <i data-lucide="plus" width="16" height="16"></i> New Goal
+          </button>
+        </div>
+
+        <section class="cards-3 mb-4" id="goalsGrid"></section>
+
+        <section class="card">
+          <div class="card__header">
+            <h2 class="card__title">Achievement Badges</h2>
+            <span class="badge badge--warning" id="goalsStreakBadge">0-day streak</span>
+          </div>
+          <div class="cards-3" id="badgesGrid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="../../js/pages/user-goals.js"></script>
+</body>
+</html>

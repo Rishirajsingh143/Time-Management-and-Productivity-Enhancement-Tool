@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Cadence Design System Tokens (variables.css)
+   ========================================================================== */
+
+:root {
+  /* Fonts */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Type scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 0.9375rem;  /* 15px */
+  --text-lg: 1.0625rem;    /* 17px */
+  --text-xl: 1.375rem;     /* 22px */
+  --text-2xl: 1.75rem;     /* 28px */
+  --text-3xl: 2.5rem;      /* 40px */
+  --text-4xl: 3.75rem;     /* 60px */
+
+  /* Spacing (8px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 56px;
+  --space-20: 68px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  /* Light theme colors */
+  --bg: #F7F8FC;
+  --surface: #FFFFFF;
+  --surface-2: #F1F3F9;
+  --surface-hover: #ECEFF7;
+  --text: #0B1220;
+  --text-secondary: #344054;
+  --muted: #5B6478;
+  --border: #E4E8F1;
+  --border-strong: #CFD6E6;
+
+  /* Brand & semantic */
+  --primary: #5B5BF0;
+  --primary-end: #8B5CF6;
+  --primary-hover: #4A4AE0;
+  --primary-soft: rgba(91, 91, 240, 0.1);
+  --primary-gradient: linear-gradient(135deg, #5B5BF0 0%, #8B5CF6 100%);
+  --success: #12B76A;
+  --success-soft: rgba(18, 183, 106, 0.12);
+  --warning: #F79009;
+  --warning-soft: rgba(247, 144, 9, 0.12);
+  --danger: #F04438;
+  --danger-soft: rgba(240, 68, 56, 0.12);
+  --info: #2E90FA;
+  --info-soft: rgba(46, 144, 250, 0.12);
+
+  /* Category colors (consistent everywhere) */
+  --cat-study: #5B5BF0;
+  --cat-work: #2E90FA;
+  --cat-exercise: #12B76A;
+  --cat-personal: #F79009;
+  --cat-other: #98A2B3;
+
+  /* Glass & Shadows */
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(228, 232, 241, 0.85);
+  --shadow-xs: 0 1px 2px rgba(11, 18, 32, 0.04);
+  --shadow-sm: 0 2px 6px rgba(11, 18, 32, 0.05), 0 1px 2px rgba(11, 18, 32, 0.04);
+  --shadow-md: 0 8px 24px -4px rgba(11, 18, 32, 0.08), 0 2px 6px -1px rgba(11, 18, 32, 0.04);
+  --shadow-lg: 0 20px 44px -8px rgba(11, 18, 32, 0.12), 0 4px 12px -2px rgba(11, 18, 32, 0.05);
+  --shadow-glow: 0 8px 28px rgba(91, 91, 240, 0.28);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 150ms var(--ease-out);
+  --transition-base: 220ms var(--ease-out);
+  --transition-slow: 350ms var(--ease-out);
+
+  /* Layout */
+  --sidebar-width: 236px;
+  --sidebar-collapsed: 68px;
+  --topbar-height: 56px;
+  --container-max: 1120px;
+
+  /* Z-index layers */
+  --z-sticky: 20;
+  --z-sidebar: 30;
+  --z-dropdown: 40;
+  --z-modal: 60;
+  --z-palette: 70;
+  --z-toast: 80;
+  --z-tour: 90;
+}
+
+[data-theme="dark"] {
+  --bg: #0A0D14;
+  --surface: #121722;
+  --surface-2: #1A2130;
+  --surface-hover: #212A3D;
+  --text: #E8ECF5;
+  --text-secondary: #C4CCDE;
+  --muted: #8E98B0;
+  --border: #232B3D;
+  --border-strong: #323D57;
+
+  --primary: #7C7CFF;
+  --primary-end: #9E7BFF;
+  --primary-hover: #6A6AF5;
+  --primary-soft: rgba(124, 124, 255, 0.16);
+  --primary-gradient: linear-gradient(135deg, #7C7CFF 0%, #9E7BFF 100%);
+  --success-soft: rgba(18, 183, 106, 0.16);
+  --warning-soft: rgba(247, 144, 9, 0.16);
+  --danger-soft: rgba(240, 68, 56, 0.16);
+  --info-soft: rgba(46, 144, 250, 0.16);
+
+  --glass-bg: rgba(18, 23, 34, 0.78);
+  --glass-border: rgba(35, 43, 61, 0.85);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 10px 28px -4px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 48px -8px rgba(0, 0, 0, 0.6);
+  --shadow-glow: 0 8px 30px rgba(124, 124, 255, 0.25);
+}

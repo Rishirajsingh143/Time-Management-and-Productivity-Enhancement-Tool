@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productivity Settings — Cadence Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+</head>
+<body>
+  <div class="dashboard-shell" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="appSidebar"></aside>
+
+    <div class="dashboard-main">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="page-content fade-in">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header__title">Productivity Settings</h1>
+            <p class="muted">Changes here immediately update user-side scores and smart suggestion rules.</p>
+          </div>
+          <button type="button" class="btn btn--secondary" id="resetDemoDataBtn">Reset Demo Data</button>
+        </div>
+
+        <form id="settingsForm" class="dash-grid-equal">
+          <div class="card flex-col gap-4">
+            <h2 class="card__title">Targets &amp; Thresholds</h2>
+            <div class="field">
+              <label class="field__label" for="setDailyTarget">Daily target (hours)</label>
+              <input class="field__input" type="number" id="setDailyTarget" min="1" max="16" step="0.5">
+            </div>
+            <div class="field">
+              <label class="field__label" for="setWeeklyTarget">Weekly target (hours)</label>
+              <input class="field__input" type="number" id="setWeeklyTarget" min="5" max="80" step="1">
+            </div>
+            <div class="field">
+              <label class="field__label" for="setOvertime">Overtime alert threshold (hours/day)</label>
+              <input class="field__input" type="number" id="setOvertime" min="4" max="18" step="0.5">
+            </div>
+            <div class="field">
+              <label class="field__label" for="setBreakInterval">Minimum break interval (minutes)</label>
+              <input class="field__input" type="number" id="setBreakInterval" min="15" max="240" step="5">
+            </div>
+            <div class="field">
+              <label class="field__label" for="setIdleTimeout">Idle timeout (minutes)</label>
+              <input class="field__input" type="number" id="setIdleTimeout" min="5" max="60" step="5">
+            </div>
+          </div>
+
+          <div class="flex-col gap-4">
+            <div class="card flex-col gap-4">
+              <h2 class="card__title">Score Weights (Must total 100%)</h2>
+              <div class="field">
+                <div class="flex justify-between">
+                  <label class="field__label" for="weightHours">Hours vs Daily Target</label>
+                  <strong class="text-xs tabular-nums" id="weightHoursVal">60%</strong>
+                </div>
+                <input type="range" id="weightHours" min="0" max="100" step="5">
+              </div>
+              <div class="field">
+                <div class="flex justify-between">
+                  <label class="field__label" for="weightCategory">Productive Category Share</label>
+                  <strong class="text-xs tabular-nums" id="weightCategoryVal">40%</strong>
+                </div>
+                <input type="range" id="weightCategory" min="0" max="100" step="5">
+              </div>
+            </div>
+
+            <div class="card flex-col gap-4">
+              <h2 class="card__title">Category Classification</h2>
+              <p class="text-xs muted">Click a category chip to toggle between Productive and Unproductive.</p>
+              <div>
+                <div class="text-xs font-semibold mb-2">Productive Categories</div>
+                <div class="flex gap-2" style="flex-wrap:wrap;" id="prodCatChips"></div>
+              </div>
+              <div>
+                <div class="text-xs font-semibold mb-2">Unproductive Categories</div>
+                <div class="flex gap-2" style="flex-wrap:wrap;" id="unprodCatChips"></div>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="sticky-save-bar" id="stickySaveBar">
+          <span class="font-semibold text-sm">You have unsaved productivity settings.</span>
+          <div class="flex gap-2">
+            <button type="button" class="btn btn--secondary btn--sm" id="discardSettingsBtn">Reset</button>
+            <button type="button" class="btn btn--primary btn--sm" id="saveSettingsBtn">Save Settings</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="../../js/pages/admin-settings.js"></script>
+</body>
+</html>

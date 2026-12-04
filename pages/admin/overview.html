@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Overview — Cadence</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+</head>
+<body>
+  <div class="dashboard-shell" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="appSidebar"></aside>
+
+    <div class="dashboard-main">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="page-content fade-in">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header__title">Organization Overview</h1>
+            <p class="muted">Real-time usage, top performers, and system health across Cadence.</p>
+          </div>
+          <a href="./reports.html" class="btn btn--secondary">
+            <i data-lucide="file-bar-chart" width="16" height="16"></i> View Reports
+          </a>
+        </div>
+
+        <section class="kpi-grid" id="adminKpiGrid">
+          <div class="card skeleton" style="height:120px;"></div>
+          <div class="card skeleton" style="height:120px;"></div>
+          <div class="card skeleton" style="height:120px;"></div>
+          <div class="card skeleton" style="height:120px;"></div>
+        </section>
+
+        <section class="dash-grid-equal">
+          <div class="card">
+            <div class="card__header"><h2 class="card__title">Hours Logged (Last 14 Days)</h2></div>
+            <div class="chart-box"><canvas id="adminHoursChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card__header"><h2 class="card__title">Top Categories</h2></div>
+            <div class="chart-box"><canvas id="adminCatChart"></canvas></div>
+          </div>
+        </section>
+
+        <section class="cards-3">
+          <div class="card">
+            <div class="card__header"><h2 class="card__title">Top 5 Performers</h2></div>
+            <div class="flex-col gap-3" id="leaderboardList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Recent Activity</h2>
+              <a href="./activity-log.html" class="text-xs" style="color:var(--primary);font-weight:600;">View all</a>
+            </div>
+            <div class="flex-col gap-3" id="recentActivityList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card__header"><h2 class="card__title">System Status</h2></div>
+            <div class="flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-2"><span class="dot dot--success"></span> REST API Layer</span>
+                <span class="badge badge--success">Operational</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-2"><span class="dot dot--success"></span> Storage / MySQL Ready</span>
+                <span class="badge badge--success">Healthy</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="flex items-center gap-2"><span class="dot dot--info"></span> Active Integrations</span>
+                <span class="badge badge--info" id="activeIntCount">3 connected</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="../../js/pages/admin-overview.js"></script>
+</body>
+</html>

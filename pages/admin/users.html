@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Users — Cadence Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+</head>
+<body>
+  <div class="dashboard-shell" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="appSidebar"></aside>
+
+    <div class="dashboard-main">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="page-content fade-in">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header__title">Users</h1>
+            <p class="muted">Manage workspace members, roles, statuses, and inspect user logs.</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" class="btn btn--secondary hidden" id="bulkDeactivateBtn">Deactivate Selected</button>
+            <button type="button" class="btn btn--primary" id="addUserBtn">
+              <i data-lucide="user-plus" width="16" height="16"></i> Add user
+            </button>
+          </div>
+        </div>
+
+        <section class="card mb-4">
+          <div class="kpi-grid" style="margin-bottom:0;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+            <div class="field">
+              <label class="field__label" for="userSearch">Search</label>
+              <input class="field__input" type="search" id="userSearch" placeholder="Name or email...">
+            </div>
+            <div class="field">
+              <label class="field__label" for="userRoleFilter">Role</label>
+              <select class="field__select" id="userRoleFilter">
+                <option value="All">All Roles</option>
+                <option value="USER">USER</option>
+                <option value="ADMIN">ADMIN</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="userStatusFilter">Status</label>
+              <select class="field__select" id="userStatusFilter">
+                <option value="All">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section id="usersTableContainer"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- User Form / Detail Drawer -->
+  <div class="drawer-overlay" id="userDrawerOverlay">
+    <aside class="drawer" id="userDrawer" aria-label="User details"></aside>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="../../js/pages/admin-users.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create account — Cadence</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/auth.css">
+</head>
+<body>
+  <div class="auth-layout">
+    <aside class="auth-brand">
+      <div>
+        <a href="../../index.html" class="brand-logo" style="color:#fff;">
+          <img src="../../assets/favicon.svg" alt="" class="brand-logo__icon">
+          <span>Cadence</span>
+        </a>
+        <h1 class="mt-6">Start building calmer,<br>higher-output weeks.</h1>
+        <ul class="auth-brand__bullets">
+          <li><i data-lucide="check-circle-2" width="18" height="18"></i> 2-minute setup, free forever</li>
+          <li><i data-lucide="check-circle-2" width="18" height="18"></i> Track Study, Work, Exercise &amp; Personal</li>
+          <li><i data-lucide="check-circle-2" width="18" height="18"></i> Export CSVs and track streaks</li>
+        </ul>
+      </div>
+      <div class="auth-quote">
+        <p>"Best focus analytics I've used—the weekly score makes every hour feel intentional."</p>
+        <div class="text-xs mt-2" style="opacity:0.85;">— Diya Kulkarni, Product Engineer</div>
+      </div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card fade-in" id="registerCard">
+        <div class="flex items-center justify-between mb-4">
+          <a href="../../index.html" class="brand-logo">
+            <img src="../../assets/favicon.svg" alt="" class="brand-logo__icon">
+            <span>Cadence</span>
+          </a>
+          <button type="button" class="btn btn--icon" data-theme-toggle aria-label="Toggle theme">
+            <i data-lucide="sun" data-icon-sun class="hidden"></i>
+            <i data-lucide="moon" data-icon-moon></i>
+          </button>
+        </div>
+
+        <div class="auth-card__header">
+          <h2 class="auth-card__title">Create your account</h2>
+          <p class="muted">Get started with Cadence in under a minute.</p>
+        </div>
+
+        <div class="auth-banner-error" id="registerBannerError" role="alert"></div>
+
+        <form id="registerForm" novalidate class="flex-col gap-4">
+          <div class="field" id="nameField">
+            <label class="field__label" for="name">Full name</label>
+            <input class="field__input" type="text" id="name" name="name" placeholder="Aarav Sharma" required>
+            <span class="field__error" id="nameError"></span>
+          </div>
+
+          <div class="field" id="emailField">
+            <label class="field__label" for="email">Email address</label>
+            <input class="field__input" type="email" id="email" name="email" placeholder="you@example.com" required>
+            <span class="field__error" id="emailError"></span>
+          </div>
+
+          <div class="field" id="passwordField">
+            <label class="field__label" for="password">Password</label>
+            <div class="field__input-wrap">
+              <input class="field__input" type="password" id="password" name="password" placeholder="Create a strong password" required>
+              <button type="button" class="field__suffix" id="togglePwdBtn" aria-label="Show password">
+                <i data-lucide="eye" width="16" height="16"></i>
+              </button>
+            </div>
+            <div class="strength-meter" aria-hidden="true">
+              <span class="strength-meter__bar" data-bar="1"></span>
+              <span class="strength-meter__bar" data-bar="2"></span>
+              <span class="strength-meter__bar" data-bar="3"></span>
+              <span class="strength-meter__bar" data-bar="4"></span>
+            </div>
+            <ul class="strength-rules" id="strengthRules">
+              <li data-rule="length">• 8+ characters</li>
+              <li data-rule="upper">• 1 uppercase letter</li>
+              <li data-rule="number">• 1 number</li>
+              <li data-rule="symbol">• 1 special symbol</li>
+            </ul>
+            <span class="field__error" id="passwordError"></span>
+          </div>
+
+          <div class="field" id="confirmField">
+            <label class="field__label" for="confirmPassword">Confirm password</label>
+            <input class="field__input" type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter password" required>
+            <span class="field__error" id="confirmError"></span>
+          </div>
+
+          <div class="field" id="termsField">
+            <label class="checkbox">
+              <input type="checkbox" id="termsCheck">
+              <span>I agree to the Terms of Service &amp; Privacy Policy</span>
+            </label>
+            <span class="field__error" id="termsError"></span>
+          </div>
+
+          <button type="submit" class="btn btn--primary w-full" id="registerSubmitBtn">Create account</button>
+        </form>
+
+        <p class="text-xs muted mt-6" style="text-align:center;">
+          Already have an account? <a href="./login.html" style="color:var(--primary);font-weight:600;">Sign in</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="../../js/pages/auth-register.js"></script>
+</body>
+</html>

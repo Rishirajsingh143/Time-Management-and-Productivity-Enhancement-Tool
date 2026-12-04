@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timesheet — Cadence</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+</head>
+<body>
+  <div class="dashboard-shell" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="appSidebar"></aside>
+
+    <div class="dashboard-main">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="page-content fade-in">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header__title">Timesheet</h1>
+            <p class="muted">Filter, group, bulk-manage, or export your time entries as CSV.</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" class="btn btn--danger hidden" id="bulkDeleteBtn">Delete Selected</button>
+            <button type="button" class="btn btn--secondary" id="exportCsvBtn">
+              <i data-lucide="download" width="16" height="16"></i> Export CSV
+            </button>
+          </div>
+        </div>
+
+        <section class="card mb-4">
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center justify-between" style="flex-wrap:wrap;gap:12px;">
+              <div class="segmented" role="group" aria-label="Date preset">
+                <button type="button" class="segmented__btn" data-preset="today">Today</button>
+                <button type="button" class="segmented__btn is-active" data-preset="7d">7 Days</button>
+                <button type="button" class="segmented__btn" data-preset="30d">30 Days</button>
+                <button type="button" class="segmented__btn" data-preset="all">All</button>
+              </div>
+
+              <div class="segmented" role="group" aria-label="Group by">
+                <button type="button" class="segmented__btn is-active" data-groupby="list">Flat List</button>
+                <button type="button" class="segmented__btn" data-groupby="day">Group by Day</button>
+                <button type="button" class="segmented__btn" data-groupby="category">Group by Category</button>
+              </div>
+            </div>
+
+            <div class="kpi-grid" style="margin-bottom:0;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));">
+              <div class="field">
+                <label class="field__label" for="filterSearch">Search tasks</label>
+                <input class="field__input" type="search" id="filterSearch" placeholder="Search task or notes...">
+              </div>
+              <div class="field">
+                <label class="field__label" for="filterCategory">Category</label>
+                <select class="field__select" id="filterCategory">
+                  <option value="All">All Categories</option>
+                  <option value="Study">Study</option>
+                  <option value="Work">Work</option>
+                  <option value="Exercise">Exercise</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="filterFrom">From</label>
+                <input class="field__input" type="date" id="filterFrom">
+              </div>
+              <div class="field">
+                <label class="field__label" for="filterTo">To</label>
+                <input class="field__input" type="date" id="filterTo">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="timesheetContainer"></section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="../../js/pages/user-timesheet.js"></script>
+</body>
+</html>

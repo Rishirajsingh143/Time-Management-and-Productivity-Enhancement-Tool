@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insights — Cadence</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+</head>
+<body>
+  <div class="dashboard-shell" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="appSidebar"></aside>
+
+    <div class="dashboard-main">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="page-content fade-in">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header__title">Insights</h1>
+            <p class="muted">Understand category distribution, peak focus windows, and score drivers.</p>
+          </div>
+          <div class="segmented" role="group" aria-label="Insights range">
+            <button type="button" class="segmented__btn is-active" data-range="7">Last 7 Days</button>
+            <button type="button" class="segmented__btn" data-range="14">14 Days</button>
+            <button type="button" class="segmented__btn" data-range="30">30 Days</button>
+          </div>
+        </div>
+
+        <!-- Period comparison & Score Breakdown -->
+        <section class="dash-grid-equal">
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Score Formula Breakdown</h2>
+              <span class="badge badge--primary tabular-nums" id="insightsScoreBadge">0 / 100</span>
+            </div>
+            <div id="scoreBreakdownBody" class="flex-col gap-3"></div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Automated Rule Insights</h2>
+              <span class="text-xs muted">Updated live</span>
+            </div>
+            <div id="ruleInsightsList" class="flex-col gap-3"></div>
+          </div>
+        </section>
+
+        <section class="dash-grid-equal">
+          <div class="card">
+            <div class="card__header"><h2 class="card__title">Time by Category</h2></div>
+            <div class="chart-box"><canvas id="insightsDonut"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card__header"><h2 class="card__title">Productivity Score Trend</h2></div>
+            <div class="chart-box"><canvas id="insightsTrend"></canvas></div>
+          </div>
+        </section>
+
+        <section class="dash-grid-equal">
+          <div class="card">
+            <div class="card__header"><h2 class="card__title">Best Hours of Day</h2></div>
+            <div class="chart-box"><canvas id="insightsBestHours"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card__header"><h2 class="card__title">Weekday vs Category</h2></div>
+            <div class="chart-box"><canvas id="insightsStacked"></canvas></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="../../js/pages/user-insights.js"></script>
+</body>
+</html>

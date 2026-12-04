@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Access Denied — Cadence</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/auth.css">
+</head>
+<body>
+  <main class="status-page">
+    <div class="status-page__box card">
+      <div class="status-page__code">403</div>
+      <h1>Access Denied</h1>
+      <p class="muted">You do not have permission to view this page with your current role.</p>
+      <div class="flex gap-3 mt-2">
+        <a href="./login.html" class="btn btn--primary">Switch Account</a>
+        <a href="../../index.html" class="btn btn--secondary">Back Home</a>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { initTheme } from '../../js/core/theme.js';
+    initTheme();
+  </script>
+</body>
+</html>

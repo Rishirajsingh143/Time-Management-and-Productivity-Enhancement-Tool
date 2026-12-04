@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports — Cadence Admin</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+</head>
+<body>
+  <div class="dashboard-shell" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="appSidebar"></aside>
+
+    <div class="dashboard-main">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="page-content fade-in">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header__title">Organization Reports</h1>
+            <p class="muted">Filter by date range, member, or category and export print-ready or CSV reports.</p>
+          </div>
+          <div class="flex gap-2 no-print">
+            <button type="button" class="btn btn--secondary" id="printReportBtn">
+              <i data-lucide="printer" width="16" height="16"></i> Print
+            </button>
+            <button type="button" class="btn btn--primary" id="exportReportCsvBtn">
+              <i data-lucide="download" width="16" height="16"></i> Export CSV
+            </button>
+          </div>
+        </div>
+
+        <section class="card mb-4 no-print">
+          <div class="kpi-grid" style="margin-bottom:0;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));">
+            <div class="field">
+              <label class="field__label" for="repFrom">From</label>
+              <input class="field__input" type="date" id="repFrom">
+            </div>
+            <div class="field">
+              <label class="field__label" for="repTo">To</label>
+              <input class="field__input" type="date" id="repTo">
+            </div>
+            <div class="field">
+              <label class="field__label" for="repUser">User</label>
+              <select class="field__select" id="repUser"><option value="All">All Users</option></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="repCat">Category</label>
+              <select class="field__select" id="repCat">
+                <option value="All">All Categories</option>
+                <option value="Study">Study</option><option value="Work">Work</option><option value="Exercise">Exercise</option><option value="Personal">Personal</option><option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="dash-grid-equal">
+          <div class="card">
+            <div class="card__header"><h2 class="card__title">Hours by Category</h2></div>
+            <div class="chart-box"><canvas id="repCatChart"></canvas></div>
+          </div>
+          <div class="card">
+            <div class="card__header"><h2 class="card__title">Score Distribution</h2></div>
+            <div class="chart-box"><canvas id="repScoreChart"></canvas></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card__header"><h2 class="card__title">Member Performance &amp; Recommendations</h2></div>
+          <div id="repTableContainer"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="../../js/pages/admin-reports.js"></script>
+</body>
+</html>

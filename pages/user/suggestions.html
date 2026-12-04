@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suggestions — Cadence</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+</head>
+<body>
+  <div class="dashboard-shell" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="appSidebar"></aside>
+
+    <div class="dashboard-main">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="page-content fade-in">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header__title">Smart Suggestions</h1>
+            <p class="muted">Actionable recommendations generated from your recent logs and workspace rules.</p>
+          </div>
+          <div class="segmented" role="group" aria-label="Filter suggestions">
+            <button type="button" class="segmented__btn is-active" data-sug-filter="All">All</button>
+            <button type="button" class="segmented__btn" data-sug-filter="Pending">Pending</button>
+            <button type="button" class="segmented__btn" data-sug-filter="In progress">In progress</button>
+            <button type="button" class="segmented__btn" data-sug-filter="Followed">Followed</button>
+            <button type="button" class="segmented__btn" data-sug-filter="Dismissed">Dismissed</button>
+          </div>
+        </div>
+
+        <section class="card mb-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-semibold text-sm" id="sugProgressLabel">0 of 0 followed</span>
+            <span class="text-xs muted" id="sugRulesNote">Rules synced with Admin thresholds</span>
+          </div>
+          <div class="progress">
+            <div class="progress__bar" id="sugProgressBar" style="width:0%;"></div>
+          </div>
+        </section>
+
+        <section class="dash-grid-equal" id="suggestionsGrid"></section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="../../js/pages/user-suggestions.js"></script>
+</body>
+</html>

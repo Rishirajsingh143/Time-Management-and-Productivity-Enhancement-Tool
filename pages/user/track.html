@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Time — Cadence</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+</head>
+<body>
+  <div class="dashboard-shell" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="appSidebar"></aside>
+
+    <div class="dashboard-main">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="page-content fade-in">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header__title">Track Time</h1>
+            <p class="muted">Run the live timer, log manual blocks, or focus with Pomodoro 25/5.</p>
+          </div>
+          <span class="text-xs muted">Tip: Press <span class="kbd">Space</span> to start/pause timer</span>
+        </div>
+
+        <div class="card mb-4">
+          <div class="tabs mb-4" role="tablist">
+            <button type="button" class="tabs__btn is-active" data-track-tab="timer">Live Timer</button>
+            <button type="button" class="tabs__btn" data-track-tab="manual">Manual Entry</button>
+            <button type="button" class="tabs__btn" data-track-tab="pomodoro">Pomodoro (25/5)</button>
+          </div>
+
+          <!-- Quick-add chips -->
+          <div class="flex flex-col gap-2 mb-4">
+            <span class="text-xs muted font-semibold">Quick-add recent tasks:</span>
+            <div class="flex gap-2" style="flex-wrap:wrap;" id="quickAddChips"></div>
+          </div>
+
+          <!-- TAB 1: LIVE TIMER -->
+          <div id="tabPanelTimer" class="flex-col gap-4">
+            <div class="timer-clock tabular-nums" id="liveTimerClock">00:00:00</div>
+            <div class="dash-grid-equal" style="margin-bottom:0;">
+              <div class="field">
+                <label class="field__label" for="timerTask">Task name</label>
+                <input class="field__input" type="text" id="timerTask" placeholder="What are you focusing on?">
+              </div>
+              <div class="field">
+                <label class="field__label" for="timerCategory">Category</label>
+                <select class="field__select" id="timerCategory">
+                  <option value="Study">Study</option>
+                  <option value="Work">Work</option>
+                  <option value="Exercise">Exercise</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <button type="button" class="btn btn--primary" id="timerStartBtn">Start Timer</button>
+              <button type="button" class="btn btn--secondary hidden" id="timerPauseBtn">Pause</button>
+              <button type="button" class="btn btn--danger hidden" id="timerStopBtn">Stop &amp; Save Entry</button>
+            </div>
+          </div>
+
+          <!-- TAB 2: MANUAL ENTRY -->
+          <form id="manualEntryForm" class="hidden flex-col gap-4" novalidate>
+            <div class="dash-grid-equal" style="margin-bottom:0;">
+              <div class="field">
+                <label class="field__label" for="manualTask">Task name</label>
+                <input class="field__input" type="text" id="manualTask" placeholder="e.g. Algorithms Problem Set" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="manualCategory">Category</label>
+                <select class="field__select" id="manualCategory">
+                  <option value="Study">Study</option>
+                  <option value="Work">Work</option>
+                  <option value="Exercise">Exercise</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="kpi-grid" style="margin-bottom:0;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));">
+              <div class="field">
+                <label class="field__label" for="manualDate">Date</label>
+                <input class="field__input" type="date" id="manualDate" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="manualStart">Start time</label>
+                <input class="field__input" type="time" id="manualStart" value="09:00" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="manualEnd">End time</label>
+                <input class="field__input" type="time" id="manualEnd" value="10:30" required>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="manualNotes">Notes (optional)</label>
+              <input class="field__input" type="text" id="manualNotes" placeholder="Key takeaways or milestones">
+            </div>
+            <div class="field__error" id="manualFormError"></div>
+            <div>
+              <button type="submit" class="btn btn--primary" id="manualSubmitBtn">Log Time Entry</button>
+            </div>
+          </form>
+
+          <!-- TAB 3: POMODORO -->
+          <div id="tabPanelPomodoro" class="hidden flex-col items-center gap-4" style="padding:16px 0;text-align:center;">
+            <div class="flex items-center gap-3">
+              <span class="badge badge--primary" id="pomoModeBadge">Focus Session · 25m</span>
+              <span class="badge badge--neutral" id="pomoSessionCount">Sessions completed: 0</span>
+            </div>
+            <div class="ring" style="width:168px;height:168px;">
+              <svg width="168" height="168" viewBox="0 0 168 168">
+                <circle class="ring__track" cx="84" cy="84" r="74" stroke-width="10"/>
+                <circle class="ring__fill" id="pomoRingFill" cx="84" cy="84" r="74" stroke-width="10" stroke-dasharray="464.96" stroke-dashoffset="0"/>
+              </svg>
+              <span class="ring__label tabular-nums text-2xl" id="pomoClock">25:00</span>
+            </div>
+            <div class="flex gap-3">
+              <button type="button" class="btn btn--primary" id="pomoStartBtn">Start Focus</button>
+              <button type="button" class="btn btn--secondary" id="pomoResetBtn">Reset</button>
+              <button type="button" class="btn btn--ghost" id="pomoSwitchBtn">Switch to Break (5m)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Entries -->
+        <section class="card">
+          <div class="card__header">
+            <h2 class="card__title">Recent Entries</h2>
+            <a href="./timesheet.html" class="text-xs" style="color:var(--primary);font-weight:600;">Full Timesheet →</a>
+          </div>
+          <div id="recentEntriesContainer"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="../../js/pages/user-track.js"></script>
+</body>
+</html>

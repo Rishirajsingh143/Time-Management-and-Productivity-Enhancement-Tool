@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — Cadence</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+</head>
+<body>
+  <div class="dashboard-shell" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="appSidebar"></aside>
+
+    <div class="dashboard-main">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="page-content fade-in">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header__title" id="greetingHeading">Good morning</h1>
+            <p class="muted" id="greetingSub">Loading your daily summary...</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="badge badge--warning" id="streakBadge">0-day streak</span>
+            <a href="./track.html" class="btn btn--primary">
+              <i data-lucide="plus" width="16" height="16"></i> Log Time
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 Stat Cards -->
+        <section class="kpi-grid" id="kpiGrid">
+          <div class="card skeleton" style="height:126px;"></div>
+          <div class="card skeleton" style="height:126px;"></div>
+          <div class="card skeleton" style="height:126px;"></div>
+          <div class="card skeleton" style="height:126px;"></div>
+        </section>
+
+        <!-- Live Timer + Weekly Bar Chart -->
+        <section class="dash-grid-2">
+          <div class="card card--gradient-border flex-col justify-between gap-4">
+            <div class="card__header" style="margin-bottom:0;">
+              <h2 class="card__title">Quick Live Timer</h2>
+              <span class="badge badge--primary" id="timerStatusBadge">Idle</span>
+            </div>
+
+            <div class="timer-clock tabular-nums" id="overviewTimerClock">00:00:00</div>
+
+            <div class="flex-col gap-3">
+              <div class="field">
+                <label class="field__label" for="overviewTaskInput">What are you working on?</label>
+                <input class="field__input" type="text" id="overviewTaskInput" placeholder="e.g. System Architecture Notes">
+              </div>
+              <div class="flex gap-3">
+                <select class="field__select" id="overviewCatSelect" aria-label="Category">
+                  <option value="Study">Study</option>
+                  <option value="Work">Work</option>
+                  <option value="Exercise">Exercise</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Other">Other</option>
+                </select>
+                <button type="button" class="btn btn--primary" id="overviewStartBtn">Start</button>
+                <button type="button" class="btn btn--secondary hidden" id="overviewPauseBtn">Pause</button>
+                <button type="button" class="btn btn--danger hidden" id="overviewStopBtn">Stop &amp; Save</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">This Week vs Daily Target</h2>
+              <span class="text-xs muted" id="weeklyTargetLabel">Target: 6h/day</span>
+            </div>
+            <div class="chart-box"><canvas id="overviewWeeklyChart"></canvas></div>
+          </div>
+        </section>
+
+        <!-- Today's Timeline + Top Suggestion & Weekly Goal -->
+        <section class="dash-grid-equal">
+          <div class="card">
+            <div class="card__header">
+              <h2 class="card__title">Today's Timeline</h2>
+              <a href="./timesheet.html" class="text-xs" style="color:var(--primary);font-weight:600;">View all</a>
+            </div>
+            <div class="timeline" id="todayTimeline"></div>
+          </div>
+
+          <div class="flex-col gap-4">
+            <div class="card" id="topSuggestionCard">
+              <div class="card__header">
+                <h2 class="card__title">Top Smart Suggestion</h2>
+                <a href="./suggestions.html" class="text-xs" style="color:var(--primary);font-weight:600;">All tips</a>
+              </div>
+              <div id="topSuggestionBody"></div>
+            </div>
+
+            <div class="card">
+              <div class="card__header">
+                <h2 class="card__title">Weekly Goal Progress</h2>
+                <span class="badge badge--neutral tabular-nums" id="weeklyGoalBadge">0 / 36h</span>
+              </div>
+              <div class="progress">
+                <div class="progress__bar" id="weeklyGoalBar" style="width:0%;"></div>
+              </div>
+              <p class="text-xs muted mt-2" id="weeklyGoalNote">Calculating weekly progress...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 30-Day Activity Heatmap -->
+        <section class="card">
+          <div class="card__header">
+            <h2 class="card__title">30-Day Activity Heatmap</h2>
+            <span class="text-xs muted">Darker = more focused hours logged</span>
+          </div>
+          <div class="heatmap" id="activityHeatmap" aria-label="30-day activity heatmap"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="../../js/pages/user-overview.js"></script>
+</body>
+</html>

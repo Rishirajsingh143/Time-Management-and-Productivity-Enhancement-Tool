@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — Cadence</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/variables.css">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/components.css">
+  <link rel="stylesheet" href="../../css/dashboard.css">
+</head>
+<body>
+  <div class="dashboard-shell" id="dashboardShell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="appSidebar"></aside>
+
+    <div class="dashboard-main">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="page-content fade-in">
+        <div class="page-header">
+          <div>
+            <h1 class="page-header__title">Profile &amp; Preferences</h1>
+            <p class="muted">Manage your personal details, password, daily target, and account.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="tabs mb-4" role="tablist">
+            <button type="button" class="tabs__btn is-active" data-prof-tab="info">Personal Info</button>
+            <button type="button" class="tabs__btn" data-prof-tab="security">Security</button>
+            <button type="button" class="tabs__btn" data-prof-tab="prefs">Preferences</button>
+            <button type="button" class="tabs__btn" data-prof-tab="danger">Danger Zone</button>
+          </div>
+
+          <!-- Personal Info -->
+          <form id="profileInfoForm" class="flex-col gap-4" style="max-width:480px;">
+            <div class="flex items-center gap-4">
+              <div class="avatar avatar--lg" id="profileAvatar"></div>
+              <div>
+                <div class="font-semibold" id="profileDisplayName"></div>
+                <div class="text-xs muted" id="profileDisplayEmail"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="profName">Full name</label>
+              <input class="field__input" type="text" id="profName" required>
+            </div>
+            <div class="field">
+              <label class="field__label" for="profEmail">Email address</label>
+              <input class="field__input" type="email" id="profEmail" required>
+            </div>
+            <div><button type="submit" class="btn btn--primary">Save Changes</button></div>
+          </form>
+
+          <!-- Security -->
+          <form id="profileSecForm" class="hidden flex-col gap-4" style="max-width:480px;">
+            <div class="field">
+              <label class="field__label" for="newPassword">New password</label>
+              <input class="field__input" type="password" id="newPassword" placeholder="Minimum 8 chars, upper, number, symbol" required>
+              <div class="strength-meter" aria-hidden="true">
+                <span class="strength-meter__bar" data-bar="1"></span>
+                <span class="strength-meter__bar" data-bar="2"></span>
+                <span class="strength-meter__bar" data-bar="3"></span>
+                <span class="strength-meter__bar" data-bar="4"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="confirmNewPassword">Confirm new password</label>
+              <input class="field__input" type="password" id="confirmNewPassword" required>
+            </div>
+            <div><button type="submit" class="btn btn--primary">Update Password</button></div>
+          </form>
+
+          <!-- Preferences -->
+          <form id="profilePrefsForm" class="hidden flex-col gap-4" style="max-width:480px;">
+            <div class="field">
+              <label class="field__label" for="prefDailyTarget">Personal daily target (hours)</label>
+              <input class="field__input" type="number" id="prefDailyTarget" min="1" max="16" step="0.5">
+            </div>
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="font-semibold text-sm">Dark Mode</div>
+                <div class="text-xs muted">Switch between light and dark workspace</div>
+              </div>
+              <button type="button" class="btn btn--secondary btn--sm" data-theme-toggle>Toggle Theme</button>
+            </div>
+            <label class="checkbox">
+              <input type="checkbox" id="prefNotifDigest" checked>
+              <span>Enable daily focus &amp; streak reminders</span>
+            </label>
+            <div><button type="submit" class="btn btn--primary">Save Preferences</button></div>
+          </form>
+
+          <!-- Danger Zone -->
+          <div id="profileDangerTab" class="hidden flex-col gap-4" style="max-width:480px;">
+            <div class="card" style="border-color:var(--danger);background:var(--danger-soft);">
+              <h3 class="text-base" style="color:var(--danger);">Delete Account</h3>
+              <p class="text-sm mt-2">Permanently remove your account and all logged time entries. This cannot be undone.</p>
+              <button type="button" class="btn btn--danger mt-4" id="deleteAccountBtn">Delete My Account</button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script type="module" src="../../js/pages/user-profile.js"></script>
+</body>
+</html>
